@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pencatatan Nilai Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header-wrapper">
+        <img src="{{ url_for('static', filename='gambar.jpg') }}" class="header-bg">
+
+        <div class="navbar-custom">
+            <h2>Pencatatan Nilai Siswa</h2>
+            <div class="nav-menu">
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('recap') }}" class="active">Recap</a>
+                <a href="{{ url_for('kehadiran') }}">Kehadiran</a>
+                <a href="{{ url_for('rapot') }}">Rapot</a>
+            </div>
+        </div>
+    </div>
+
+        <!-- TAB MAPEL -->
+<div class="mapel">
+{% for m in mapel %}
+    <a href="{{ url_for('recap', id_pelajaran=m.id_pelajaran) }}"
+       class="{% if m.id_pelajaran == id_pelajaran_aktif %}active{% endif %}">
+        {{ m.nama_pelajaran }}
+    </a>
+{% endfor %}
+</div>
+
+    <!-- TABLE -->
+    <div class="container mt-4">
+        <table class="table table-bordered text-center">
+            <thead class="table-header">
+                <tr>
+                    <th>NISN</th>
+                    <th>Nama Siswa</th>
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas1">Tugas 1</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas2">Tugas 2</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas3">Tugas 3</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="quis1">Quis 1</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas4">Tugas 4</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas5">Tugas 5</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="tugas6">Tugas 6</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="quis2">Quis 2</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="uts">UTS</th>
+
+                    <th class="clickable" data-bs-toggle="modal" data-bs-target="#modalNilai"
+                        data-kolom="uas">UAS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in data %}
+                <tr>
+                    <td>{{ d.nisn }}</td>
+                    <td>{{ d.nama }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas1">{{ d.tugas1 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas2">{{ d.tugas2 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas3">{{ d.tugas3 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="quis1">{{ d.quis1 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas4">{{ d.tugas4 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas5">{{ d.tugas5 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="tugas6">{{ d.tugas6 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="quis2">{{ d.quis2 }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="uts">{{ d.uts }}</td>
+                    <td data-nisn="{{ d.nisn }}" data-kolom="uas">{{ d.uas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+<!-- MODAL INPUT -->
+<div class="modal fade" id="modalNilai" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <form method="POST" id="formNilai">
+      <input type="hidden" name="id_pelajaran" value="{{ id_pelajaran_aktif }}">
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="judulModal">Input Nilai</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <table class="table text-center">
+            <tr>
+              <th>NISN</th>
+              <th>Nama</th>
+              <th>Nilai</th>
+            </tr>
+
+            {% for s in siswa_all %}
+            <tr>
+              <td>{{ s.nisn }}</td>
+              <td>{{ s.nama }}</td>
+              <td>
+                <input type="number"
+       name="nilai_{{ s.nisn }}"
+       class="form-control nilai-input"
+       data-nisn="{{ s.nisn }}">
+              </td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Simpan Nilai</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.querySelectorAll(".clickable").forEach(th => {
+  th.addEventListener("click", function () {
+    const kolom = this.getAttribute("data-kolom");
+
+    document.getElementById("judulModal").innerText =
+      "Input Nilai " + this.innerText;
+
+    document.getElementById("formNilai").action =
+      "/input_nilai/" + kolom;
+
+    // isi nilai lama
+    document.querySelectorAll(".nilai-input").forEach(input => {
+      const nisn = input.dataset.nisn;
+      const cell = document.querySelector(
+        `td[data-nisn='${nisn}'][data-kolom='${kolom}']`
+      );
+      input.value = cell ? cell.innerText : "";
+    });
+  });
+});
+</script>
+
+</body>
+
+</html>

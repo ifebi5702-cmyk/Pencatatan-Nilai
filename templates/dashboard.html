@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pencatatan Nilai Siswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header-wrapper">
+    <img src="{{ url_for('static', filename='gambar.jpg') }}" class="header-bg">
+
+    <div class="navbar-custom">
+        <h2>Pencatatan Nilai Siswa</h2>
+        <div class="nav-menu">
+            <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('recap') }}">Recap</a>
+            <a href="{{ url_for('kehadiran') }}">Kehadiran</a>
+            <a href="{{ url_for('rapot') }}">Rapot</a>
+        </div>
+    </div>
+</div>
+
+    <!-- TAB MAPEL -->
+<div class="mapel">
+{% for m in mapel %}
+    <a href="{{ url_for('dashboard', id_pelajaran=m.id_pelajaran) }}"
+       class="{% if m.id_pelajaran == id_pelajaran_aktif %}active{% endif %}">
+        {{ m.nama_pelajaran }}
+    </a>
+{% endfor %}
+
+<a href="{{ url_for('tambah_mapel') }}" class="btn-plus" title="Tambah Mata Pelajaran">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         fill="none"
+         viewBox="0 0 24 24"
+         stroke-width="1.5"
+         stroke="currentColor"
+         class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+</a>
+</div>
+
+    <!-- TABLE -->
+    <div class="container mt-4">
+        <table class="table table-bordered text-center">
+            <thead class="table-header">
+                <tr>
+                    <th>NISN</th>
+                    <th>Nama Siswa</th>
+                    <th>Tugas 1</th>
+                    <th>Tugas 2</th>
+                    <th>Tugas 3</th>
+                    <th>Quis 1</th>
+                    <th>Tugas 4</th>
+                    <th>Tugas 5</th>
+                    <th>Tugas 6</th>
+                    <th>Quis 2</th>
+                    <th>UTS</th>
+                    <th>UAS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in data %}
+                <tr>
+                    <td>{{ d.nisn }}</td>
+                    <td>{{ d.nama }}</td>
+                    <td>{{ d.tugas1 }}</td>
+                    <td>{{ d.tugas2 }}</td>
+                    <td>{{ d.tugas3 }}</td>
+                    <td>{{ d.quis1 }}</td>
+                    <td>{{ d.tugas4 }}</td>
+                    <td>{{ d.tugas5 }}</td>
+                    <td>{{ d.tugas6 }}</td>
+                    <td>{{ d.quis2 }}</td>
+                    <td>{{ d.uts }}</td>
+                    <td>{{ d.uas }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

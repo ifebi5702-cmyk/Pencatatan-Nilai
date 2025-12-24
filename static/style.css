@@ -1,0 +1,289 @@
+/* WARNA PATOKAN */
+:root {
+    --light-blue: #8DC5EC;
+    --dark-blue: #174C75;
+    --grey: #AAAAAA;
+    --black: #060F18;
+    --button: #1A70AF;
+    --bg: #F2F8FD;
+    --white: #F2F8FD;
+    --tambahan: #5398DE;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: var(--bg) !important;
+}
+
+
+/* ================= HEADER + NAVBAR ================= */
+
+.header-wrapper {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+.header-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Navbar overlay */
+.navbar-custom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: fit-content;
+    border-radius: 19px;
+    margin: -25px auto 30px auto; /* naik ke atas */
+    transform: translateX(40%);
+    background: linear-gradient(
+        to right,
+        var(--light-blue),
+        var(--dark-blue)
+    );
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--white);
+}
+
+.navbar-custom h2 {
+    margin: 0;
+    font-weight: bold;
+}
+
+/* Menu kanan */
+.nav-menu a {
+    margin-left: 15px;
+    color: var(--white);
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.nav-menu .active {
+    background-color: var(--grey);
+    color: var(--black);
+}
+
+/* ================= TAB MAPEL ================= */
+
+.mapel {
+    width: fit-content;
+    margin: -25px auto 30px auto; /* naik ke atas */
+    background-color: var(--dark-blue);
+    padding: 12px 20px;
+    border-radius: 19px;
+    background: linear-gradient(
+        to right,
+        var(--light-blue),
+        var(--dark-blue)
+    );
+}
+
+.mapel button {
+    background-color: transparent;
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    margin: 0 5px;
+    border-radius: 30px;
+    font-weight: 500;
+}
+
+.mapel .active {
+    background-color: var(--grey);
+    color: var(--black);
+}
+
+/* ================= TABLE ================= */
+
+.table thead th {
+    background-color: var(--dark-blue) !important;
+    color: var(--white) !important;
+    vertical-align: middle;
+}
+
+.table td {
+    background-color: var(--white);
+}
+
+
+/* MAPEL */
+.mapel a {
+    background-color: transparent;
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    margin: 0 5px;
+    border-radius: 30px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.mapel a.active {
+    background-color: var(--grey);
+    color: var(--black);
+}
+
+.mapel a:hover {
+    background-color: var(--tambahan);
+}
+
+/* TABLE */
+.table-header th {
+    background-color: var(--dark-blue);
+    color: var(--white);
+}
+
+.table td {
+    background-color: var(--white);
+}
+/*icon*/
+.btn-plus {
+    background-color: var(--button);
+    color: var(--white);
+    border: none;
+    padding: 8px;
+    border-radius: 50%;
+    margin-left: 10px;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none; /* hapus underline link */
+}
+
+.size-6 {
+    width: 16px;
+    height: 16px;
+}
+/* ================= FORM TAMBAH MAPEL ================= */
+
+.bg-form {
+    background-color: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    background-color: var(--light-blue);
+    padding: 40px 50px;
+    border-radius: 15px;
+    width: 500px;
+    position: relative;
+}
+
+.form-card h3 {
+    font-weight: bold;
+}
+
+.custom-input {
+    background-color: var(--tambahan);
+    border: none;
+    border-radius: 8px;
+    color: white;
+}
+
+.custom-input::placeholder {
+    color: #e0e0e0;
+}
+
+.btn-simpan {
+    background-color: var(--button);
+    color: white;
+    padding: 8px 25px;
+    border-radius: 8px;
+    border: none;
+}
+
+.btn-simpan:hover {
+    background-color: var(--tambahan);
+}
+
+.btn-simpan:active {
+    background-color: var(--tambahan);
+    transform: scale(0.97);
+}
+
+.btn-kembali {
+    background-color: var(--button);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-kembali:hover {
+    background-color: var(--tambahan);
+}
+
+.btn-kembali:active {
+    background-color: var(--tambahan);
+    transform: scale(0.97);
+}
+
+.btn-simpan,
+.btn-kembali,
+.mapel button,
+.btn-plus {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.clickable {
+    cursor: pointer;
+    background-color: var(--button);
+}
+
+.clickable:hover {
+    background-color: var(--light-blue);
+}
+
+/* ================= ABSRNSI DAN TAMBAH SISWA ================= */
+.btn-absensi {
+    background-color: var(--button); /* ganti sesuai warna kamu */
+    color: white;
+    border-radius: 12px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.btn-absensi:hover {
+    background-color: var(--light-blue);
+    color: white;
+}
+
+.btn-siswa {
+    background-color: var(--button); /* ganti sesuai warna kamu */
+    color: white;
+    border-radius: 12px;
+    padding: 10px 25px;
+    font-weight: 600;
+}
+
+.btn-siswa:hover {
+    background-color: var(--light-blue);
+    color: white;
+}
